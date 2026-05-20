@@ -1,0 +1,87 @@
+<!-- 
+BITS ID: 2024EB01247
+Student Name: Atharva Suryawanshi
+Assignment: Student ID Card Application
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>2024EB01247</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      padding: 20px;
+    }
+    .section {
+      max-width: 500px;
+    }
+    #retrieveSection {
+      display: none;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 5px 0;
+      box-sizing: border-box;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+      height: 16px;
+    }
+    input[type="submit"], button {
+      background-color: #4CAF50;
+      color: rgb(0, 0, 0);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    input[type="submit"]:hover, button:hover {
+      background-color: #308234;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="formSection" class="section">
+    <h2>Student ID Card Application Form</h2>
+
+    <form id="studentForm">
+      <label>Name:</label><br>
+      <input type="text" id="name" onfocusout="validateName()">
+      <div id="nameError" class="error"></div>
+
+      <label>Date of Birth (dd/mm/yyyy):</label><br>
+      <input type="text" id="dob" placeholder="dd/mm/yyyy" onfocusout="validateDOB()">
+      <div id="dobError" class="error"></div>
+
+      <label>Age:</label><br>
+      <input type="text" id="age" readonly><br>
+
+      <label>Mobile Number:</label><br>
+      <input type="text" id="mobile" onfocusout="validateMobile()">
+      <div id="mobileError" class="error"></div>
+
+      <label>Email ID:</label><br>
+      <input type="text" id="email" onfocusout="validateEmail()">
+      <div id="emailError" class="error"></div>
+
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+
+  <div id="retrieveSection" class="section">
+    <h2>Retrieve Student Details</h2>
+    <label>Enter Mobile Number:</label><br>
+    <input type="text" id="retrieveMobile"><br>
+    <button onclick="retrieveCookie()">Retrieve Cookie</button>
+  </div>
+
+  <script src="StudApp.js"></script>
+</body>
+</html>
